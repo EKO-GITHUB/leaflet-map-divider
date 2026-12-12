@@ -11,3 +11,7 @@ updates:
       # One PR for all minor and patch bumps; majors (e.g. next 17) come one PR each.
       minor-and-patch:
         update-types: ["minor", "patch"]
+    ignore:
+      # The Node types follow the Node version in package.json "engines" (24.x); raise both by hand.
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
